@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CT Brazilian Kick & Team Tata BJJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ct-red:#cc0000;
+  --ct-gold:#c9a227;
+  --tata-silver:#9a9a9a;
+  --tata-red:#cc0000;
+  --dark:#0a0a0a;
+  --dark2:#111111;
+  --dark3:#1a1a1a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#000;color:#fff;font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* LOADING */
+#loader{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease;}
+.loader-bar{width:300px;height:3px;background:#222;border-radius:2px;overflow:hidden;margin-top:30px;}
+.loader-fill{height:100%;background:linear-gradient(90deg,#cc0000,#c9a227);border-radius:2px;animation:loadfill 2.5s ease forwards;}
+@keyframes loadfill{from{width:0}to{width:100%}}
+.loader-text{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:8px;color:#fff;opacity:.7;margin-top:20px;}
+
+/* LANDING */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:#000;overflow:hidden;}
+.landing-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(204,0,0,.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(100,100,100,.08) 0%,transparent 60%);z-index:0;}
+.smoke{position:absolute;bottom:0;left:0;width:100%;height:50%;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);z-index:1;}
+.landing-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,2vw,1.4rem);letter-spacing:12px;color:#888;text-transform:uppercase;margin-bottom:40px;z-index:2;animation:fadedown .8s ease forwards;opacity:0;}
+.logos-row{display:flex;gap:clamp(40px,8vw,120px);align-items:center;justify-content:center;z-index:2;flex-wrap:wrap;padding:20px;}
+.logo-card{cursor:pointer;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;text-align:center;}
+.logo-card img{width:clamp(180px,25vw,280px);height:clamp(180px,25vw,280px);object-fit:contain;filter:drop-shadow(0 0 30px rgba(204,0,0,.3));transition:all .4s ease;border-radius:50%;}
+.logo-card.tata img{filter:drop-shadow(0 0 30px rgba(150,150,150,.3));}
+.logo-card:hover img{transform:scale(1.08);filter:drop-shadow(0 0 50px rgba(204,0,0,.7));}
+.logo-card.tata:hover img{filter:drop-shadow(0 0 50px rgba(200,200,200,.7));}
+.logo-label{font-family:'Bebas Neue',sans-serif;font-size:clamp(.9rem,2vw,1.2rem);letter-spacing:4px;margin-top:16px;color:#aaa;transition:color .3s;}
+.logo-card:hover .logo-label{color:#fff;}
+.divider-line{width:1px;height:200px;background:linear-gradient(to bottom,transparent,#333,transparent);display:none;}
+@media(min-width:600px){.divider-line{display:block;}}
+.landing-sub{font-size:.75rem;letter-spacing:6px;color:#555;text-transform:uppercase;margin-top:50px;z-index:2;animation:fadein 1.5s ease 1s forwards;opacity:0;}
+.click-hint{position:absolute;bottom:40px;z-index:2;font-size:.7rem;letter-spacing:4px;color:#444;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes fadedown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* SECTION COMMON */
+.section{display:none;position:relative;min-height:100vh;}
+.section.active{display:block;}
+.back-btn{position:fixed;top:20px;left:20px;z-index:1000;background:rgba(0,0,0,.8);border:1px solid #333;color:#aaa;padding:10px 20px;font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:.8rem;cursor:pointer;transition:all .3s;backdrop-filter:blur(10px);text-transform:uppercase;}
+.back-btn:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.05);}
+
+/* ====== CT BRAZILIAN KICK ====== */
+#ct-section{background:var(--dark);}
+.ct-hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#000 0%,#0d0d0d 50%,#1a0000 100%);}
+.ct-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(204,0,0,.2) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(201,162,39,.1) 0%,transparent 50%);}
+.ct-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(204,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(204,0,0,.05) 1px,transparent 1px);background-size:60px 60px;}
+.ct-hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;padding:40px 20px;}
+@media(max-width:768px){.ct-hero-content{grid-template-columns:1fr;text-align:center;}}
+.ct-logo-wrap img{width:100%;max-width:320px;filter:drop-shadow(0 0 40px rgba(204,0,0,.5));animation:glow-pulse 3s infinite;}
+@keyframes glow-pulse{0%,100%{filter:drop-shadow(0 0 40px rgba(204,0,0,.5))}50%{filter:drop-shadow(0 0 70px rgba(204,0,0,.9));}}
+.ct-hero-text .eyebrow{font-size:.7rem;letter-spacing:8px;color:var(--ct-gold);text-transform:uppercase;margin-bottom:16px;}
+.ct-hero-text h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;color:#fff;margin-bottom:20px;}
+.ct-hero-text h1 span{color:var(--ct-red);}
+.ct-hero-text p{font-size:.9rem;line-height:1.8;color:#888;max-width:500px;margin-bottom:30px;}
+.ct-cta{display:inline-flex;align-items:center;gap:10px;background:var(--ct-red);color:#fff;padding:14px 32px;font-family:'Oswald',sans-serif;letter-spacing:3px;font-size:.85rem;text-transform:uppercase;text-decoration:none;transition:all .3s;border:2px solid var(--ct-red);}
+.ct-cta:hover{background:transparent;color:var(--ct-red);}
+
+/* STATS BAR */
+.stats-bar{background:var(--ct-red);padding:20px 0;}
+.stats-inner{display:flex;justify-content:center;gap:clamp(30px,6vw,80px);flex-wrap:wrap;max-width:900px;margin:0 auto;padding:0 20px;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;line-height:1;}
+.stat-lbl{font-size:.6rem;letter-spacing:3px;color:rgba(255,255,255,.7);text-transform:uppercase;}
+
+/* SECTION PADDING */
+.sec{padding:100px 20px;max-width:1200px;margin:0 auto;}
+.sec-eyebrow{font-size:.65rem;letter-spacing:8px;color:var(--ct-gold);text-transform:uppercase;margin-bottom:12px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:#fff;margin-bottom:30px;line-height:1;}
+.sec-title span{color:var(--ct-red);}
+.sec-line{width:60px;height:3px;background:var(--ct-red);margin-bottom:40px;}
+
+/* HISTORY */
+.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+@media(max-width:768px){.history-grid{grid-template-columns:1fr;}}
+.history-img{position:relative;}
+.history-img img{width:100%;border:1px solid #333;object-fit:cover;}
+.history-img::before{content:'';position:absolute;top:-10px;left:-10px;right:10px;bottom:10px;border:1px solid var(--ct-red);z-index:-1;}
+.history-text p{color:#888;line-height:1.9;font-size:.9rem;margin-bottom:16px;}
+.history-text strong{color:#fff;}
+
+/* MODALIDADES */
+.modal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.modal-card{position:relative;padding:40px 30px;background:rgba(255,255,255,.02);border:1px solid #222;overflow:hidden;transition:all .4s ease;cursor:default;}
+.modal-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,0,0,.1),transparent);opacity:0;transition:opacity .4s;}
+.modal-card:hover{border-color:var(--ct-red);transform:translateY(-5px);box-shadow:0 20px 60px rgba(204,0,0,.15);}
+.modal-card:hover::before{opacity:1;}
+.modal-icon{font-size:2.5rem;margin-bottom:20px;display:block;}
+.modal-card h3{font-family:'Oswald',sans-serif;font-size:1.4rem;letter-spacing:2px;color:#fff;margin-bottom:12px;text-transform:uppercase;}
+.modal-card p{color:#666;font-size:.85rem;line-height:1.8;}
+.modal-badge{display:inline-block;margin-top:16px;padding:4px 12px;border:1px solid var(--ct-red);color:var(--ct-red);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;}
+
+/* FEDERATION */
+.fed-section{background:#0d0000;border-top:1px solid #1a0000;border-bottom:1px solid #1a0000;padding:80px 20px;}
+.fed-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;}
+@media(max-width:600px){.fed-inner{grid-template-columns:1fr;text-align:center;}}
+.fed-badge{text-align:center;}
+.fed-badge img{width:200px;border-radius:50%;border:2px solid var(--ct-gold);padding:8px;filter:drop-shadow(0 0 20px rgba(201,162,39,.4));}
+.fed-text h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--ct-gold);margin-bottom:16px;}
+.fed-text p{color:#888;line-height:1.8;font-size:.9rem;}
+.fed-flags{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.fed-flag{width:30px;height:20px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#aaa;}
+
+/* GRAD SYSTEM */
+.grad-section{padding:80px 20px;max-width:900px;margin:0 auto;}
+.grad-chart{position:relative;max-width:720px;margin:0 auto;padding:36px 32px 28px;background:linear-gradient(145deg,#3d4a32 0%,#2a3324 50%,#1f2619 100%);border:2px solid var(--ct-gold);box-shadow:0 0 40px rgba(201,162,39,.15),inset 0 1px 0 rgba(255,255,255,.08);}
+.grad-chart::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 0%,transparent 70%);pointer-events:none;}
+.grad-chart-header{text-align:center;margin-bottom:28px;position:relative;z-index:1;}
+.grad-chart-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:3px;color:#fff;line-height:1.2;}
+.grad-chart-header span{display:block;font-size:1.1rem;color:var(--ct-gold);letter-spacing:2px;margin-top:4px;}
+.grad-belts{list-style:none;position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;}
+.grad-belts li{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:16px;padding:8px 12px;background:rgba(0,0,0,.2);border-radius:4px;border-left:3px solid transparent;transition:border-color .3s,background .3s;}
+.grad-belts li:hover{background:rgba(0,0,0,.35);border-left-color:var(--ct-gold);}
+.grad-ribbon{height:14px;border-radius:2px;box-shadow:2px 2px 4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);position:relative;}
+.grad-ribbon::after{content:'';position:absolute;right:-6px;top:2px;width:8px;height:10px;background:inherit;filter:brightness(.85);clip-path:polygon(0 0,100% 50%,0 100%);}
+.grad-ribbon.white{background:linear-gradient(180deg,#fff,#e8e8e8);}
+.grad-ribbon.yellow{background:linear-gradient(180deg,#ffe566,#e6c200);}
+.grad-ribbon.orange{background:linear-gradient(180deg,#ff9933,#e67300);}
+.grad-ribbon.green{background:linear-gradient(180deg,#4caf50,#2e7d32);}
+.grad-ribbon.blue{background:linear-gradient(180deg,#42a5f5,#1565c0);}
+.grad-ribbon.purple{background:linear-gradient(180deg,#ab47bc,#6a1b9a);}
+.grad-ribbon.brown{background:linear-gradient(180deg,#8d6e63,#4e342e);}
+.grad-ribbon.black{background:linear-gradient(180deg,#444,#111);}
+.grad-belts li span:last-child{font-family:'Oswald',sans-serif;font-size:.95rem;color:#f0f0f0;letter-spacing:.5px;text-transform:capitalize;}
+.grad-belts li span strong{color:var(--ct-gold);font-weight:600;}
+.grad-note{text-align:center;margin-top:20px;font-size:.75rem;color:#aaa;font-style:italic;position:relative;z-index:1;}
+.grad-ikf{position:absolute;bottom:16px;right:16px;width:52px;height:52px;border-radius:50%;border:1px solid var(--ct-gold);padding:4px;background:#111;object-fit:contain;z-index:2;}
+@media(max-width:500px){.grad-chart{padding:24px 16px;}.grad-belts li{grid-template-columns:44px 1fr;gap:10px;}.grad-belts li span:last-child{font-size:.85rem;}}
+
+/* GALLERY CAROUSEL */
+.gallery-carousel-wrap{position:relative;max-width:100%;margin:0 auto;padding:10px 0 24px;}
+.gallery-carousel{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.gallery-track{display:flex;width:max-content;animation:galleryScroll 55s linear infinite;}
+.gallery-carousel-wrap:hover .gallery-track{animation-play-state:paused;}
+.gallery-slide-set{display:flex;gap:20px;padding:8px 10px;}
+.gallery-slide{flex:0 0 auto;width:min(380px,78vw);height:280px;padding:0;border:none;background:transparent;cursor:zoom-in;position:relative;overflow:hidden;border:1px solid #222;transition:border-color .3s,box-shadow .3s;}
+.gallery-slide:hover{border-color:var(--ct-red);box-shadow:0 0 24px rgba(204,0,0,.35);}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .4s;filter:grayscale(25%);}
+.gallery-slide:hover img{transform:scale(1.05);filter:grayscale(0%);}
+.gallery-slide::after{content:'🔍';position:absolute;bottom:12px;right:12px;width:36px;height:36px;background:rgba(0,0,0,.7);border:1px solid var(--ct-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:0;transition:opacity .3s;}
+.gallery-slide:hover::after{opacity:1;}
+.gallery-hint{text-align:center;font-size:.75rem;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:8px;}
+@keyframes galleryScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@media(max-width:600px){.gallery-slide{height:220px;}}
+/* LIGHTBOX */
+.gallery-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
+.gallery-lightbox.active{opacity:1;visibility:visible;}
+.lb-stage{max-width:96vw;max-height:92vh;display:flex;align-items:center;justify-content:center;}
+.gallery-lightbox img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;image-rendering:auto;box-shadow:0 0 60px rgba(0,0,0,.8);border:1px solid #333;}
+.lb-close{position:absolute;top:20px;right:24px;width:48px;height:48px;border:1px solid #444;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s;z-index:2;}
+.lb-close:hover{background:var(--ct-red);border-color:var(--ct-red);}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid #444;background:rgba(0,0,0,.5);color:#fff;font-size:32px;cursor:pointer;transition:background .2s;z-index:2;}
+.lb-nav:hover{background:var(--ct-red);}
+.lb-prev{left:16px;}
+.lb-next{right:16px;}
+.lb-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#888;font-size:.8rem;letter-spacing:3px;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:30px;right:30px;z-index:500;display:none;}
+.wa-float.visible{display:flex;}
+.wa-btn{display:flex;align-items:center;gap:12px;background:#25D366;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-family:'Oswald',sans-serif;letter-spacing:1px;font-size:.85rem;box-shadow:0 8px 30px rgba(37,211,102,.4);transition:all .3s;}
+.wa-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,.6);}
+.wa-icon{width:24px;height:24px;fill:#fff;}
+
+/* ====== TATA BJJ SECTION ====== */
+#tata-section{background:#0a0a0a;}
+.tata-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0a0a 0%,#111 60%,#0d0d12 100%);}
+.tata-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(154,154,154,.08) 0%,transparent 60%);}
+.tatami-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(255,255,255,.012) 30px,rgba(255,255,255,.012) 31px),repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(255,255,255,.012) 30px,rgba(255,255,255,.012) 31px);}
+.tata-hero-content{position:relative;z-index:2;text-align:center;max-width:900px;margin:0 auto;padding:40px 20px;}
+.tata-logo-hero img{width:clamp(200px,30vw,320px);filter:drop-shadow(0 0 40px rgba(150,150,150,.4));animation:silver-pulse 4s infinite;margin-bottom:40px;}
+@keyframes silver-pulse{0%,100%{filter:drop-shadow(0 0 40px rgba(150,150,150,.4))}50%{filter:drop-shadow(0 0 70px rgba(200,200,200,.7));}}
+.tata-hero-text h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;color:#fff;margin-bottom:20px;}
+.tata-hero-text h1 .silver{background:linear-gradient(90deg,#aaa,#fff,#aaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.tata-hero-text p{font-size:.9rem;line-height:1.8;color:#666;max-width:600px;margin:0 auto 30px;}
+.tata-cta{display:inline-flex;align-items:center;gap:10px;border:1px solid #555;color:#aaa;padding:14px 32px;font-family:'Oswald',sans-serif;letter-spacing:3px;font-size:.85rem;text-transform:uppercase;text-decoration:none;transition:all .3s;}
+.tata-cta:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.05);}
+
+/* TATA SECTIONS */
+.tata-sec{padding:100px 20px;max-width:1200px;margin:0 auto;}
+.tata-eyebrow{font-size:.65rem;letter-spacing:8px;color:var(--tata-silver);text-transform:uppercase;margin-bottom:12px;}
+.tata-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:#fff;margin-bottom:30px;line-height:1;}
+.tata-title .silver{background:linear-gradient(90deg,#888,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.tata-line{width:60px;height:2px;background:linear-gradient(90deg,#555,#fff);margin-bottom:40px;}
+
+/* MESTRE TATA */
+.mestre-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+@media(max-width:768px){.mestre-grid{grid-template-columns:1fr;}}
+.mestre-img{position:relative;}
+.mestre-img img{width:100%;object-fit:cover;border:1px solid #222;}
+.mestre-img::before{content:'MESTRE TATA';position:absolute;bottom:-20px;left:20px;font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(255,255,255,.04);letter-spacing:4px;white-space:nowrap;}
+.mestre-text p{color:#666;line-height:1.9;font-size:.9rem;margin-bottom:16px;}
+.mestre-text strong{color:#ccc;}
+.belt-display{display:flex;gap:4px;margin:20px 0;}
+.belt{height:16px;flex:1;border-radius:2px;}
+
+/* TATA GALLERY */
+.tata-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+@media(max-width:600px){.tata-gallery{grid-template-columns:repeat(2,1fr);}}
+.tg-item{position:relative;overflow:hidden;aspect-ratio:.8;}
+.tg-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:grayscale(40%);}
+.tg-item:hover img{transform:scale(1.08);filter:grayscale(0%) brightness(1.05);}
+.tg-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 50%);}
+
+/* DIVIDER */
+.ct-divider{height:1px;background:linear-gradient(90deg,transparent,var(--ct-red),transparent);margin:0 auto;max-width:800px;}
+.tata-divider{height:1px;background:linear-gradient(90deg,transparent,#444,transparent);margin:0 auto;max-width:800px;}
+
+/* FOOTER */
+.site-footer{background:#000;border-top:1px solid #111;padding:60px 20px;text-align:center;}
+.site-footer p{color:#333;font-size:.75rem;letter-spacing:2px;}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:16px;color:#333;text-transform:uppercase;">Prepare-se</div>
+  <div style="margin-top:60px;">
+    <img src="assets/img_extra_0.jpg" style="width:120px;opacity:.6;filter:drop-shadow(0 0 20px #cc0000);">
+    &nbsp;&nbsp;&nbsp;
+    <img src="assets/img_extra_1.jpg" style="width:100px;opacity:.6;filter:drop-shadow(0 0 20px #888);">
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Carregando</div>
+</div>
+
+<!-- CANVAS PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- BACK BUTTON (hidden initially) -->
+<button class="back-btn" id="backBtn" onclick="showLanding()" style="display:none;">← Voltar</button>
+
+<!-- WHATSAPP FLOAT (changes per section) -->
+<div class="wa-float" id="waFloat">
+  <a class="wa-btn" href="#" id="waLink" target="_blank">
+    <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    FALAR COM PROFESSOR
+  </a>
+</div>
+
+<!-- ============ LANDING ============ -->
+<section id="landing">
+  <div class="landing-bg"></div>
+  <div class="smoke"></div>
+  <p class="landing-title">Bem-vindo ao núcleo de campeões</p>
+  <div class="logos-row">
+    <div class="logo-card ct" onclick="showSection('ct')">
+      <img src="assets/img_extra_2.jpg" alt="CT Brazilian Kick">
+      <p class="logo-label">CT Brazilian Kick</p>
+    </div>
+    <div class="divider-line"></div>
+    <div class="logo-card tata" onclick="showSection('tata')">
+      <img src="assets/img_extra_3.jpg" alt="Team Tata BJJ">
+      <p class="logo-label">Team Tata BJJ</p>
+    </div>
+  </div>
+  <p class="landing-sub">Muay Thai • Kickboxing • Boxe • Jiu-Jitsu</p>
+  <p class="click-hint">Clique em uma logo para entrar</p>
+</section>
+
+<!-- ============ CT BRAZILIAN KICK ============ -->
+<section id="ct-section" class="section">
+
+  <!-- HERO -->
+  <div class="ct-hero">
+    <div class="ct-hero-bg"></div>
+    <div class="ct-hero-grid"></div>
+    <div class="ct-hero-content">
+      <div class="ct-logo-wrap">
+        <img src="assets/img_extra_4.jpg" alt="CT Brazilian Kick">
+      </div>
+      <div class="ct-hero-text">
+        <p class="eyebrow">Centro de Treinamento Profissional</p>
+        <h1>FORJADO<br>NO <span>COMBATE</span></h1>
+        <p>Onde a disciplina encontra a excelência. O CT Brazilian Kick é referência em Muay Thai, Kickboxing e Boxe — treinando campeões da periferia ao palco internacional.</p>
+        <a href="https://wa.me/5511943870655?text=Olá+Professor+Carlos+Sheik,+gostaria+de+saber+mais+sobre+as+aulas." target="_blank" class="ct-cta">Começar Treinar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">1º</div><div class="stat-lbl">Dan Faixa Preta IKF</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Modalidades</div></div>
+      <div class="stat-item"><div class="stat-num">IKF</div><div class="stat-lbl">Federação Internacional</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Dedicação</div></div>
+    </div>
+  </div>
+
+  <!-- HISTÓRIA -->
+  <div class="sec">
+    <div class="reveal">
+      <p class="sec-eyebrow">A Origem</p>
+      <h2 class="sec-title">HISTÓRIA DA <span>EQUIPE</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="history-grid">
+            <div class="history-img reveal">
+        <img src="assets/historia_equipe.jpg" alt="Equipe CT Brazilian Kick - Professor Carlos Sheik e alunos">
+      </div>
+      <div class="history-text reveal">
+        <p>O <strong>CT Brazilian Kick</strong> nasceu da paixão e determinação do <strong>Professor Carlos Sheik</strong> — Carlos Eber Santos da Silva — um lutador que transformou sua trajetória de vida em missão: formar campeões dentro e fora do octógono.</p>
+        <p>Certificado como <strong>Faixa Preta 1º Dan em Kickboxing</strong> pela IKF — International Kickboxing Federation —, Professor Carlos Sheik construiu uma academia onde a técnica caminha lado a lado com a disciplina, o respeito e a evolução humana.</p>
+        <p>Mais do que um centro de treinamento, o CT Brazilian Kick é uma família. Um lugar onde jovens e adultos descobrem seu potencial, desenvolvem caráter e aprendem que o verdadeiro adversário está dentro de nós mesmos.</p>
+        <p>Com treinos intensos e metodologia profissional, a equipe já formou atletas que competem em alto nível, carregando o nome do CT Brazilian Kick com orgulho para todo o Brasil.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ct-divider"></div>
+
+  <!-- MODALIDADES -->
+  <div class="sec">
+    <div class="reveal">
+      <p class="sec-eyebrow">O que Ensinamos</p>
+      <h2 class="sec-title">NOSSAS <span>MODALIDADES</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-card reveal">
+        <span class="modal-icon">🥊</span>
+        <h3>Muay Thai</h3>
+        <p>A arte dos 8 membros. Desenvolvemos a técnica dos socos, cotoveladas, joelhadas e chutes com um treinamento que vai te levar ao próximo nível.</p>
+        <span class="modal-badge">Arte das 8 Armas</span>
+      </div>
+      <div class="modal-card reveal">
+        <span class="modal-icon">⚡</span>
+        <h3>Kickboxing</h3>
+        <p>Velocidade, poder e precisão. Nossa metodologia de Kickboxing é certificada pela IKF, referência mundial no esporte de contato.</p>
+        <span class="modal-badge">Certificado IKF</span>
+      </div>
+      <div class="modal-card reveal">
+        <span class="modal-icon">🥋</span>
+        <h3>Boxe</h3>
+        <p>A nobre arte do boxe. Trabalhamos condicionamento físico de elite, footwork, jab, cruzado, gancho e uppercut com técnica impecável.</p>
+        <span class="modal-badge">Nobre Arte</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEDERAÇÃO -->
+  <div class="fed-section">
+    <div class="fed-inner">
+            <div class="fed-badge reveal">
+        <img src="assets/ikf_logo.jpg" alt="Logo IKF - International Kickboxing Federation">
+      </div>
+      <div class="fed-text reveal">
+        <p style="font-size:.65rem;letter-spacing:8px;color:var(--ct-gold);text-transform:uppercase;margin-bottom:8px;">Reconhecimento Internacional</p>
+        <h2>IKF — International Kickboxing Federation</h2>
+        <p>O CT Brazilian Kick é orgulhosamente afiliado à <strong style="color:var(--ct-gold);">IKF</strong>, a principal federação internacional de Kickboxing do mundo. O Professor Carlos Sheik carrega o título de <strong style="color:#fff;">Faixa Preta 1º Dan em Kickboxing</strong>, reconhecido internacionalmente.</p>
+        <p style="margin-top:12px;">Esse reconhecimento garante que cada aluno do CT Brazilian Kick recebe um treinamento padronizado e reconhecido globalmente — do nível iniciante à faixa preta.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SISTEMA DE GRADUAÇÃO -->
+  <div class="grad-section">
+    <div class="reveal" style="text-align:center;margin-bottom:40px;">
+      <p class="sec-eyebrow">Evolução</p>
+      <h2 class="sec-title">SISTEMA DE <span>GRADUAÇÃO</span></h2>
+      <div class="sec-line" style="margin:0 auto 0;"></div>
+    </div>
+    <div class="reveal">
+            <div class="grad-chart">
+        <div class="grad-chart-header">
+          <h3>SISTEMA DE GRADUAÇÃO</h3>
+          <span>C.T BRAZILIAN KICK</span>
+        </div>
+        <ul class="grad-belts">
+          <li><span class="grad-ribbon white"></span><span>Faixa <strong>Branca</strong> — Iniciante</span></li>
+          <li><span class="grad-ribbon yellow"></span><span>Faixa <strong>Amarela</strong> — Iniciante</span></li>
+          <li><span class="grad-ribbon orange"></span><span>Faixa <strong>Laranja</strong> — Intermediário</span></li>
+          <li><span class="grad-ribbon green"></span><span>Faixa <strong>Verde</strong> — Intermediário Avançado</span></li>
+          <li><span class="grad-ribbon blue"></span><span>Faixa <strong>Azul</strong> — Intermediário Avançado</span></li>
+          <li><span class="grad-ribbon purple"></span><span>Faixa <strong>Roxa</strong> — Avançado</span></li>
+          <li><span class="grad-ribbon brown"></span><span>Faixa <strong>Marrom</strong> — Professor</span></li>
+          <li><span class="grad-ribbon black"></span><span>Faixa <strong>Preta</strong> — Treinador</span></li>
+        </ul>
+        <p class="grad-note">Obs.: a partir do 4º Dan, título de Mestre</p>
+        <img class="grad-ikf" src="assets/ikf_logo.jpg" alt="IKF">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="sec">
+    <div class="reveal" style="margin-bottom:40px;">
+      <p class="sec-eyebrow">Nossa Equipe</p>
+      <h2 class="sec-title">GALERIA DE <span>CAMPEÕES</span></h2>
+      <div class="sec-line"></div>
+    </div>
+        <div class="gallery-carousel-wrap reveal">
+      <div class="gallery-carousel" id="championsCarousel">
+        <div class="gallery-track">
+          <div class="gallery-slide-set">
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_1.jpg" aria-label="Ampliar foto 1"><img src="assets/galeria_campeao_1.jpg" alt="Campeão CT Brazilian Kick 1" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_2.jpg" aria-label="Ampliar foto 2"><img src="assets/galeria_campeao_2.jpg" alt="Campeão CT Brazilian Kick 2" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_3.jpg" aria-label="Ampliar foto 3"><img src="assets/galeria_campeao_3.jpg" alt="Campeão CT Brazilian Kick 3" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_4.jpg" aria-label="Ampliar foto 4"><img src="assets/galeria_campeao_4.jpg" alt="Campeão CT Brazilian Kick 4" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_5.jpg" aria-label="Ampliar foto 5"><img src="assets/galeria_campeao_5.jpg" alt="Campeão CT Brazilian Kick 5" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3264.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3264.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3265.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3265.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3291.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3291.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3298.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3298.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+          </div>
+          <div class="gallery-slide-set" aria-hidden="true">
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_1.jpg" aria-label="Ampliar foto 1"><img src="assets/galeria_campeao_1.jpg" alt="Campeão CT Brazilian Kick 1" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_2.jpg" aria-label="Ampliar foto 2"><img src="assets/galeria_campeao_2.jpg" alt="Campeão CT Brazilian Kick 2" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_3.jpg" aria-label="Ampliar foto 3"><img src="assets/galeria_campeao_3.jpg" alt="Campeão CT Brazilian Kick 3" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_4.jpg" aria-label="Ampliar foto 4"><img src="assets/galeria_campeao_4.jpg" alt="Campeão CT Brazilian Kick 4" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_campeao_5.jpg" aria-label="Ampliar foto 5"><img src="assets/galeria_campeao_5.jpg" alt="Campeão CT Brazilian Kick 5" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3264.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3264.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3265.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3265.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3291.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3291.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+            <button type="button" class="gallery-slide" data-type="image" data-full="assets/galeria_img_3298.jpg" aria-label="Ampliar foto"><img src="assets/galeria_img_3298.jpg" alt="Campeão CT Brazilian Kick" loading="lazy"></button>
+          </div>
+        </div>
+      </div>
+      <p class="gallery-hint">Clique na foto para ampliar em tela cheia</p>
+    </div>
+  </div>
+
+
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Fechar">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
+    <div class="lb-stage"><img id="lbImage" src="" alt="Foto ampliada"></div>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Próxima">&#8250;</button>
+    <span class="lb-counter" id="lbCounter"></span>
+  </div>
+
+  <!-- ENDEREÇO & HORÁRIOS CT -->
+  <div style="background:#0a0000;border-top:1px solid #1a0000;padding:80px 20px;">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;" class="reveal">
+      <div>
+        <p style="font-size:.65rem;letter-spacing:8px;color:var(--ct-gold);text-transform:uppercase;margin-bottom:16px;">📍 Localização</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:16px;">ONDE ESTAMOS</h3>
+        <p style="color:#666;line-height:1.9;font-size:.9rem;">R. Falkenberg, 9<br>Jardim Comercial<br>São Paulo – SP<br>CEP 05885-240</p>
+        <a href="https://maps.google.com/?q=R.+Falkenberg,+9+Jardim+Comercial+São+Paulo+SP" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid #333;color:#888;padding:10px 20px;font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:.75rem;text-transform:uppercase;text-decoration:none;transition:all .3s;">
+          VER NO MAPA →
+        </a>
+      </div>
+      <div>
+        <p style="font-size:.65rem;letter-spacing:8px;color:var(--ct-gold);text-transform:uppercase;margin-bottom:16px;">🥊 Horários de Treino</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:20px;">TREINOS</h3>
+        <div style="border-left:2px solid var(--ct-red);padding-left:20px;">
+          <div style="margin-bottom:16px;">
+            <p style="font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:1rem;color:#fff;text-transform:uppercase;">Terças-Feiras</p>
+            <p style="color:var(--ct-gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;">A partir das 19h</p>
+          </div>
+          <div>
+            <p style="font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:1rem;color:#fff;text-transform:uppercase;">Quintas-Feiras</p>
+            <p style="color:var(--ct-gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;">A partir das 19h</p>
+          </div>
+        </div>
+        <p style="margin-top:20px;color:#444;font-size:.75rem;">Muay Thai • Kickboxing • Boxe</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA CONTATO -->
+  <div style="background:var(--ct-red);padding:80px 20px;text-align:center;">
+    <p style="font-size:.65rem;letter-spacing:8px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:16px;">Pronto para começar?</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:#fff;margin-bottom:30px;">ENTRE PARA O TIME</h2>
+    <a href="https://wa.me/5511943870655?text=Olá+Professor+Carlos+Sheik,+gostaria+de+saber+mais+sobre+as+aulas." target="_blank" style="display:inline-block;background:#fff;color:var(--ct-red);padding:16px 40px;font-family:'Oswald',sans-serif;letter-spacing:3px;font-size:.9rem;text-transform:uppercase;text-decoration:none;font-weight:700;">FALAR COM PROFESSOR CARLOS SHEIK</a>
+    <p style="margin-top:16px;color:rgba(255,255,255,.5);font-size:.8rem;">(11) 94387-0655</p>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 CT BRAZILIAN KICK — PROFESSOR CARLOS SHEIK • TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+</section>
+
+<!-- ============ TATA BJJ SECTION ============ -->
+<section id="tata-section" class="section">
+
+  <!-- HERO -->
+  <div class="tata-hero">
+    <div class="tata-hero-bg"></div>
+    <div class="tatami-pattern"></div>
+    <div class="tata-hero-content">
+      <div class="tata-logo-hero reveal">
+        <img src="assets/logo_tata_hero.png" alt="Team Tata BJJ">
+      </div>
+      <div class="tata-hero-text reveal">
+        <h1><span class="silver">TEAM TATA</span><br>BJJ</h1>
+        <p>Arte suave. Espírito guerreiro. Onde o tatame se torna um templo de transformação — do corpo, da mente e do caráter.</p>
+        <a href="https://wa.me/5511949567537?text=Olá+Professor+Tata,+gostaria+de+saber+mais+sobre+as+aulas+de+JiuJitsu." target="_blank" class="tata-cta">Entrar no Tatame</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILOSOFIA -->
+  <div class="tata-sec">
+    <div class="reveal">
+      <p class="tata-eyebrow">A Arte Suave</p>
+      <h2 class="tata-title">O <span class="silver">JIUJITSU</span></h2>
+      <div class="tata-line"></div>
+    </div>
+    <div class="history-grid">
+      <div class="history-text reveal">
+        <p>O <strong style="color:#ccc;">Jiu-Jitsu Brasileiro</strong> não é apenas uma arte marcial — é uma filosofia de vida. Nascido das raízes do Judo japonês e aperfeiçoado pelo Brasil, o BJJ ensina que a técnica e a estratégia superam a força bruta.</p>
+        <p>No tatame, não importa o tamanho, o peso ou a força física. O que define um campeão é a persistência, a inteligência e o respeito — valores que o Jiu-Jitsu cultiva em cada treino, em cada rolar, em cada submissão.</p>
+        <p>O BJJ transforma. Quem entra no tatame como aluno, sai como uma versão melhor de si mesmo: mais disciplinado, mais resiliente, mais humano.</p>
+        <div class="belt-display" style="margin-top:24px;">
+          <div class="belt" style="background:#fff;"></div>
+          <div class="belt" style="background:#4040ff;"></div>
+          <div class="belt" style="background:#8B4513;"></div>
+          <div class="belt" style="background:#7b7b7b;"></div>
+          <div class="belt" style="background:#111;border:1px solid #333;"></div>
+        </div>
+        <p style="font-size:.65rem;letter-spacing:3px;color:#444;margin-top:8px;">BRANCA → AZUL → ROXA → MARROM → PRETA</p>
+      </div>
+      <div class="history-img reveal">
+        <img src="assets/filosofia_bjj.jpg" alt="Equipe de Jiu-Jitsu no tatame" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="tata-divider"></div>
+
+  <!-- MESTRE TATA -->
+  <div class="tata-sec">
+    <div class="reveal" style="text-align:center;margin-bottom:60px;">
+      <p class="tata-eyebrow">O Líder</p>
+      <h2 class="tata-title" style="text-align:center;"><span class="silver">MESTRE TATA</span></h2>
+      <div class="tata-line" style="margin:0 auto;"></div>
+    </div>
+    <div class="mestre-grid">
+      <div class="mestre-img reveal">
+        <img src="assets/mestre_tata.jpg" alt="Mestre Tata e equipe no tatame" loading="lazy">
+      </div>
+      <div class="mestre-text reveal">
+        <p>O <strong style="color:#ccc;">Mestre Tata</strong> é mais que um professor de Jiu-Jitsu. É um formador de caráter, um exemplo de dedicação e a alma do Team Tata BJJ.</p>
+        <p>Com anos de vivência no tatame, Mestre Tata desenvolveu uma metodologia única que une rigor técnico com sensibilidade humana — entendendo que cada aluno chega com sua própria história e potencial.</p>
+        <p>Sua liderança vai além da academia. É comum ver seus alunos relatando como o Jiu-Jitsu mudou suas vidas: na escola, no trabalho, nas relações. O tatame é seu laboratório; o caráter humano, sua obra-prima.</p>
+        <p><em style="color:#555;font-size:.85rem;">"No tatame não tem mentira. O que você é, aparece."</em></p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;">
+          <div style="border:1px solid #222;padding:16px 24px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#aaa;">BJJ</div>
+            <div style="font-size:.6rem;letter-spacing:2px;color:#444;text-transform:uppercase;">Especialidade</div>
+          </div>
+          <div style="border:1px solid #222;padding:16px 24px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#aaa;">SP</div>
+            <div style="font-size:.6rem;letter-spacing:2px;color:#444;text-transform:uppercase;">São Paulo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="tata-sec" style="padding-top:20px;">
+    <div class="reveal" style="margin-bottom:40px;">
+      <p class="tata-eyebrow">Nossa Família</p>
+      <h2 class="tata-title">GALERIA DA <span class="silver">EQUIPE</span></h2>
+      <div class="tata-line"></div>
+    </div>
+    <div class="tata-gallery">
+      <div class="tg-item reveal"><img src="assets/img_extra_6.jpg" alt="Team BJJ"></div>
+      <div class="tg-item reveal"><img src="assets/img_extra_7.jpg" alt="Team BJJ"></div>
+      <div class="tg-item reveal"><img src="assets/img_extra_8.jpg" alt="Treino"></div>
+      <div class="tg-item reveal"><img src="assets/img_extra_9.jpg" alt="Treino"></div>
+      <div class="tg-item reveal"><img src="assets/img_extra_10.jpg" alt="Treino"></div>
+      
+    </div>
+  </div>
+
+
+  <!-- ENDEREÇO & HORÁRIOS TATA -->
+  <div style="background:#050505;border-top:1px solid #111;border-bottom:1px solid #111;padding:80px 20px;">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;" class="reveal">
+      <div>
+        <p style="font-size:.65rem;letter-spacing:8px;color:var(--tata-silver);text-transform:uppercase;margin-bottom:16px;">📍 Localização</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:16px;">ONDE ESTAMOS</h3>
+        <p style="color:#555;line-height:1.9;font-size:.9rem;">R. Falkenberg, 9<br>Jardim Comercial<br>São Paulo – SP<br>CEP 05885-240</p>
+        <a href="https://maps.google.com/?q=R.+Falkenberg,+9+Jardim+Comercial+São+Paulo+SP" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid #222;color:#666;padding:10px 20px;font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:.75rem;text-transform:uppercase;text-decoration:none;transition:all .3s;">
+          VER NO MAPA →
+        </a>
+      </div>
+      <div>
+        <p style="font-size:.65rem;letter-spacing:8px;color:var(--tata-silver);text-transform:uppercase;margin-bottom:16px;">🥋 Horários de Treino</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:20px;">TREINOS</h3>
+        <div style="border-left:1px solid #333;padding-left:20px;">
+          <div style="margin-bottom:16px;">
+            <p style="font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:1rem;color:#ccc;text-transform:uppercase;">Terças-Feiras</p>
+            <p style="background:linear-gradient(90deg,#888,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;">A partir das 19h</p>
+          </div>
+          <div>
+            <p style="font-family:'Oswald',sans-serif;letter-spacing:2px;font-size:1rem;color:#ccc;text-transform:uppercase;">Quintas-Feiras</p>
+            <p style="background:linear-gradient(90deg,#888,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;">A partir das 19h</p>
+          </div>
+        </div>
+        <p style="margin-top:20px;color:#333;font-size:.75rem;">Jiu-Jitsu Brasileiro</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="background:linear-gradient(135deg,#0a0a0a,#111);border-top:1px solid #1a1a1a;padding:80px 20px;text-align:center;">
+    <div class="reveal">
+      <img src="assets/img_extra_11.jpg" style="width:100px;opacity:.6;margin-bottom:30px;filter:drop-shadow(0 0 20px rgba(150,150,150,.3));">
+      <p style="font-size:.65rem;letter-spacing:8px;color:#555;text-transform:uppercase;margin-bottom:16px;">Junte-se à família</p>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:#fff;margin-bottom:30px;">ENTRE NO TATAME</h2>
+      <a href="https://wa.me/5511949567537?text=Olá+Professor+Tata,+gostaria+de+saber+mais+sobre+as+aulas+de+JiuJitsu." target="_blank" style="display:inline-block;border:1px solid #555;color:#aaa;padding:16px 40px;font-family:'Oswald',sans-serif;letter-spacing:3px;font-size:.9rem;text-transform:uppercase;text-decoration:none;transition:all .3s;">FALAR COM MESTRE TATA</a>
+      <p style="margin-top:16px;color:#333;font-size:.8rem;">(11) 94956-7537</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 TEAM TATA BJJ — MESTRE TATA • TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+</section>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+const pts=[]; for(let i=0;i<60;i++) pts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,dx:(Math.random()-.5)*.4,dy:(Math.random()-.5)*.4,a:Math.random()});
+function animPts(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const sec = document.getElementById('landing');
+  const col = document.getElementById('ct-section').classList.contains('active')?'204,0,0':document.getElementById('tata-section').classList.contains('active')?'150,150,150':'200,200,255';
+  pts.forEach(p=>{
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width) p.dx*=-1;
+    if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    p.a=.3+.2*Math.sin(Date.now()*.001+p.x);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${col},${p.a})`;ctx.fill();
+  });
+  requestAnimationFrame(animPts);
+}
+animPts();
+
+// LOADER
+setTimeout(()=>{
+  const loader=document.getElementById('loader');
+  loader.style.opacity='0';
+  setTimeout(()=>{loader.style.display='none';},1000);
+},2800);
+
+// SECTION TOGGLE
+let currentSection = null;
+function showSection(name){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('ct-section').classList.remove('active');
+  document.getElementById('tata-section').classList.remove('active');
+  document.getElementById(name+'-section').classList.add('active');
+  document.getElementById('backBtn').style.display='block';
+  const waFloat=document.getElementById('waFloat');
+  const waLink=document.getElementById('waLink');
+  waFloat.classList.add('visible');
+  if(name==='ct'){
+    waLink.href='https://wa.me/5511943870655?text=Olá+Professor+Carlos+Sheik,+gostaria+de+saber+mais+sobre+as+aulas.';
+  } else {
+    waLink.href='https://wa.me/5511949567537?text=Olá+Professor+Tata,+gostaria+de+saber+mais+sobre+as+aulas+de+JiuJitsu.';
+  }
+  currentSection=name;
+  window.scrollTo(0,0);
+  setTimeout(initReveal,100);
+}
+
+function showLanding(){
+  document.getElementById('ct-section').classList.remove('active');
+  document.getElementById('tata-section').classList.remove('active');
+  document.getElementById('landing').style.display='flex';
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('waFloat').classList.remove('visible');
+  window.scrollTo(0,0);
+  currentSection=null;
+}
+
+// SCROLL REVEAL
+function initReveal(){
+  const els=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}}); 
+  },{threshold:.15});
+  els.forEach(el=>{obs.observe(el);});
+}
+
+// GALERIA — carrossel + lightbox
+(function(){
+  const lb=document.getElementById('galleryLightbox');
+  if(!lb) return;
+  const lbImg=document.getElementById('lbImage');
+  const lbClose=document.getElementById('lbClose');
+  const lbPrev=document.getElementById('lbPrev');
+  const lbNext=document.getElementById('lbNext');
+  const lbCounter=document.getElementById('lbCounter');
+  const sources=[];
+  let idx=0;
+
+  document.querySelectorAll('#championsCarousel .gallery-slide-set:first-child .gallery-slide').forEach((btn,i)=>{
+    const src=btn.dataset.full||btn.querySelector('img')?.src||'';
+    sources.push(src);
+    btn.addEventListener('click',()=>openLb(i));
+  });
+
+  function openLb(i){
+    idx=i;
+    lbImg.src=sources[idx];
+    lb.classList.add('active');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    updateCounter();
+  }
+  function closeLb(){
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    lbImg.src='';
+  }
+  function updateCounter(){
+    if(lbCounter) lbCounter.textContent=(idx+1)+' / '+sources.length;
+  }
+  function nav(d){
+    idx=(idx+d+sources.length)%sources.length;
+    lbImg.src=sources[idx];
+    updateCounter();
+  }
+
+  lbClose.addEventListener('click',closeLb);
+  lbPrev.addEventListener('click',()=>nav(-1));
+  lbNext.addEventListener('click',()=>nav(1));
+  lb.addEventListener('click',e=>{if(e.target===lb) closeLb();});
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('active')) return;
+    if(e.key==='Escape') closeLb();
+    if(e.key==='ArrowLeft') nav(-1);
+    if(e.key==='ArrowRight') nav(1);
+  });
+})();
+</script>
+</body>
+</html>
